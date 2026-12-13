@@ -307,6 +307,9 @@
 		<Reference Include="Il2CppCore">
 			<HintPath>$(GamePath)\MelonLoader\Il2CppAssemblies\Il2CppCore.dll</HintPath>
 		</Reference>
+		<Reference Include="Il2CppNewPVZ">
+			<HintPath>$(GamePath)\MelonLoader\Il2CppAssemblies\Il2CppNewPVZ.dll</HintPath>
+		</Reference>
 
 	</ItemGroup>
 
