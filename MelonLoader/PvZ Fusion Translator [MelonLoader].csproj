@@ -400,6 +400,7 @@
 		<Compile Include="AssetStore\FontStore.cs" />
 		<Compile Include="AssetStore\StringStore.cs" />
 		<Compile Include="AssetStore\TextureStore.cs" />
+		<Compile Include="AssetStore\UITextTranslator.cs" />
 		<Compile Include="AssetStore\WarningStore.cs" />
 		<Compile Include="Core.cs" />
 		<Compile Include="FileLoader.cs" />
@@ -410,6 +411,7 @@
 		<Compile Include="Patches\BaseTextObjects\TMP_Dropdown_Patch.cs" />
 		<Compile Include="Patches\GameObjects\GardenStoreMenu_Patch.cs" />
 		<Compile Include="Patches\GameObjects\AlmanacCardUI_Patch.cs" />
+		<Compile Include="Patches\GameObjects\Lawnf_Patch.cs" />
 		<Compile Include="Patches\GameObjects\AlmanacBuffMenu_Patch.cs" />
 		<Compile Include="Patches\GameObjects\AlmanacSelectMenu_Patch.cs" />
 		<Compile Include="Patches\GameObjects\ButtonObjects\LevelSaveEnter_Patch.cs" />
@@ -441,6 +443,10 @@
 		<Compile Include="Patches\Modes\Odyssey\SynergyDisplay_Patch.cs" />
 		<Compile Include="Patches\Modes\Odyssey\TravelStoreWindow_Patch.cs" />
 		<Compile Include="Patches\Modes\Odyssey\TravelSynergyMenu_Patch.cs" />
+		<Compile Include="Patches\Modes\Odyssey\ShootingAlmanac\AlmanacShootingMenu_Patch.cs" />
+		<Compile Include="Patches\Modes\Odyssey\ShootingAlmanac\Resources_Patch.cs" />
+		<Compile Include="Patches\Modes\Odyssey\ShootingAlmanac\ShootingAlmanacCatalog_Patch.cs" />
+		<Compile Include="Patches\Modes\Odyssey\ShootingAlmanac\ShootingAlmanacSelectionHint_Patch.cs" />
 		<Compile Include="Patches\Modes\Starbound\AdvantureEvolutionMenu_Patch.cs" />
 		<Compile Include="Patches\Modes\Starbound\AdvantureStarMenu_Patch.cs" />
 		<Compile Include="Patches\Modes\Starbound\AdvantureMissionMenu_Patch.cs" />

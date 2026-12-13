@@ -17,6 +17,7 @@ namespace PvZ_Fusion_Translator
 		private static DateTime? dtStartToast;
 		private static string toast_txt;
 		public static bool isInitialized = false;
+		public static bool godsEvolvedDumped = false;
 		public static Core Instance { get; private set; }
 
 		object replaceTextureRoutine = null;
@@ -45,7 +46,7 @@ namespace PvZ_Fusion_Translator
 			dtStart = DateTime.Now;
 			replaceTextureRoutine = MelonCoroutines.Start(TextureStore.ReplaceTexturesCoroutine());
 			LoadTravelBuffs();
-			Utils.RegisterPlantIndices();
+			Utils.RegisterNameIndices();
         }
 
 		public override void OnDeinitializeMelon()

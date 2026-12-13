@@ -1,5 +1,7 @@
 ﻿using Il2CppTMPro;
 using PvZ_Fusion_Translator.Patches.BaseTextObjects;
+using PvZ_Fusion_Translator.Patches.Modes.Odyssey.ShootingAlmanac;
+using System.Collections.Concurrent;
 using System.Text.RegularExpressions;
 using UnityEngine;
 
@@ -78,6 +80,18 @@ namespace PvZ_Fusion_Translator.AssetStore
 
 		};
 
+		private const int MaxGroupDepth = 2;
+
+		private static readonly ConcurrentDictionary<(string pattern, RegexOptions options), Regex> regexCache = new();
+
+		private static readonly HashSet<string> badTemplates = new();
+
+		public static Dictionary<string, string> customRegexKeys = new()
+		{
+			{ "^([\\s\\S]+)\\+([\\S]+)$", "START_UNDISCOVERED" },
+			{ "^或 ([\\s\\S]+)\\+([\\S]+)$", "CONT_UNDISCOVERED" }
+		};
+
 		internal static void Init()
 		{
 			FileLoader.LoadStrings();
@@ -93,10 +107,12 @@ namespace PvZ_Fusion_Translator.AssetStore
 			izTipCollectionString.Clear();
 			fsLevelTipDictionary.Clear();
 			fsTipCollectionString.Clear();
+			ShootingAlmanacCatalog_Patch.shootingAlmanacContent = "";
+			UITextTranslator.Clear();
 			/*godsEvolvedBuffDictionary.Clear();
 			godsEvolvedCollectionString.Clear();*/
 			InGameText_Patch.currentText = "";
-			Utils.RegisterPlantIndices();
+			Utils.RegisterNameIndices();
 			FileLoader.LoadStrings();
 		}
 
@@ -184,6 +200,30 @@ namespace PvZ_Fusion_Translator.AssetStore
 
 					// Format the output string with dynamic parts
 					return string.Format(translationStringRegex[pattern], [.. dynamicParts]);
+				}
+				else if(customRegexKeys.TryGetValue(pattern, out string customKey) && translationStringRegex.TryGetValue(customKey, out string customTemplate))
+				{
+					// Extract dynamic parts from the original text
+					var regex = new Regex(pattern);
+					var match = regex.Match(originalText);
+					int groupCount = match.Groups.Count;
+
+					if (isLog)
+						Log.LogDebug("Text found in translationStringRegex {0}: {1}", match, groupCount);
+
+					// List to hold formatted dynamic parts
+					List<string> dynamicParts = [];
+
+					// Loop through each group and determine its translation
+					for (int i = 1; i < groupCount; i++)
+					{
+						string groupValue = match.Groups[i].Value;
+						string translatedValue = DoTranslateString(groupValue);
+						dynamicParts.Add(translatedValue);
+					}
+
+					// Format the output string with dynamic parts
+					return string.Format(customTemplate, [.. dynamicParts]);
 				}
 				else if(customLevelStringRegex.ContainsKey(pattern))
 				{
@@ -287,10 +327,43 @@ namespace PvZ_Fusion_Translator.AssetStore
 				return Utils.plantIndiceString[originalText];
 			}
 
+			if (Utils.zombieIndiceString.TryGetValue(originalText, out string zombieName))
+				return zombieName;
+
 			return originalText;
 		}
 
-        public static string DoTranslateText(string originalText, bool isLog = false)
+        public static string DoTranslateText(string originalText, bool isLog = false) => DoTranslateText(originalText, isLog, 0);
+
+		// A value captured by a regex is often a text with its own entry or regex ("查看相关融合（9）" in "查看(...)"):
+		// it is translated like a whole text, a bounded number of levels deep so that a regex matching its own capture cannot loop.
+		private static string TranslateGroup(string value, int depth)
+		{
+			string translated = DoTranslateString(value);
+			if (translated != value || depth >= MaxGroupDepth || !Utils.CheckForUntranslatedText(value)) return translated;
+			return DoTranslateText(value, false, depth + 1);
+		}
+
+		// Formats a regex translation; a template using more placeholders than the regex has groups is a data error:
+		// it is reported once and the next regex is tried instead of throwing out of the calling patch.
+		private static bool TryFormatMatch(string pattern, string template, Match match, Func<string, string> translateGroup, out string result)
+		{
+			object[] parts = match.Groups.Cast<Group>().Skip(1).Select(group => (object)translateGroup(group.Value)).ToArray();
+			try
+			{
+				result = string.Format(template, parts);
+				return true;
+			}
+			catch (FormatException)
+			{
+				if (badTemplates.Add(pattern))
+					Log.LogError($"Invalid translation template for regex '{pattern}': '{template}'");
+				result = null;
+				return false;
+			}
+		}
+
+        private static string DoTranslateText(string originalText, bool isLog, int depth)
 		{
 			if (string.IsNullOrEmpty(originalText))
 			{
@@ -345,68 +418,38 @@ namespace PvZ_Fusion_Translator.AssetStore
 				return Utils.plantIndiceString[originalText];
 			}
 
-			// Regex-based dynamic translation
+			if (Utils.zombieIndiceString.TryGetValue(originalText, out string zombieName))
+				return zombieName;
+
+			// Regex-based dynamic translation: the first regex, in file order, whose match succeeds.
 			foreach (var entry in translationStringRegex)
 			{
-				if (TestRegex(originalText, entry.Key))
-				{
-					// Extract dynamic parts from the original text
-					var regex = new Regex(entry.Key);
-					var match = regex.Match(originalText);
-					int groupCount = match.Groups.Count;
+				Match match = GetRegex(entry.Key).Match(originalText);
+				if (!match.Success) continue;
 
-					if (isLog)
-						Log.LogDebug("Text found in translationStringRegex {0}: {1}", match, groupCount);
+				if (isLog)
+					Log.LogDebug("Text found in translationStringRegex {0}: {1}", match, match.Groups.Count);
 
-					// List to hold formatted dynamic parts
-					List<string> dynamicParts = [];
-
-					// Loop through each group and determine its translation
-					for (int i = 1; i < groupCount; i++)
-					{
-						string groupValue = match.Groups[i].Value;
-						string translatedValue = DoTranslateString(groupValue);
-						dynamicParts.Add(translatedValue);
-					}
-
-					// Format the output string with dynamic parts
-					return string.Format(entry.Value, [.. dynamicParts]);
-				}
+				if (TryFormatMatch(entry.Key, entry.Value, match, value => TranslateGroup(value, depth), out string translated))
+					return translated;
 			}
 
 			foreach (var entry in customLevelStringRegex)
 			{
-				if (TestRegex(originalText, entry.Key))
-				{
-					// Extract dynamic parts from the original text
-					var regex = new Regex(entry.Key);
-					var match = regex.Match(originalText);
-					int groupCount = match.Groups.Count;
+				Match match = GetRegex(entry.Key).Match(originalText);
+				if (!match.Success) continue;
 
-					if (isLog)
-						Log.LogDebug("Text found in customLevelRegex {0}: {1}", match, groupCount);
+				if (isLog)
+					Log.LogDebug("Text found in customLevelRegex {0}: {1}", match, match.Groups.Count);
 
-					// List to hold formatted dynamic parts
-					List<string> dynamicParts = [];
-
-					// Loop through each group and determine its translation
-					for (int i = 1; i < groupCount; i++)
-					{
-						string groupValue = match.Groups[i].Value;
-						string translatedValue = customLevelString.ContainsKey(groupValue)
-							? customLevelString[groupValue]
-							: groupValue;
-						dynamicParts.Add(translatedValue);
-					}
-
-					// Format the output string with dynamic parts
-					return string.Format(entry.Value, [.. dynamicParts]);
-				}
+				if (TryFormatMatch(entry.Key, entry.Value, match, value => customLevelString.TryGetValue(value, out string custom) ? custom : value, out string translated))
+					return translated;
 			}
 
 			if (isLog)
 				Log.LogDebug($"Text '{originalText}' not translated");
-			if(Utils.CheckForUntranslatedText(originalText))
+			// A nested lookup only translates a fragment: the caller reports the text it is part of.
+			if (depth == 0 && Utils.CheckForUntranslatedText(originalText))
 			{
 				FileLoader.DumpUntranslatedStrings(originalText);
 			}
@@ -472,8 +515,13 @@ namespace PvZ_Fusion_Translator.AssetStore
         public static bool TestRegex(string originalText, string pattern, bool singleLine = false)
 		{
 			RegexOptions options = (singleLine) ? RegexOptions.None : RegexOptions.Singleline;
-			return Regex.IsMatch(originalText, pattern, options);
+			return GetRegex(pattern, options).IsMatch(originalText);
         }
+
+		// A lookup that misses walks every regex of the locale (over a thousand): each one is built once and reused,
+		// since the static Regex methods only cache the last 15 patterns.
+		internal static Regex GetRegex(string pattern, RegexOptions options = RegexOptions.Singleline)
+			=> regexCache.GetOrAdd((pattern, options), key => new Regex(key.pattern, key.options));
 
 		private static TextAlignmentOptions TextAnchorToTMPAlignment(TextAnchor anchor)
 		{
@@ -640,6 +688,51 @@ namespace PvZ_Fusion_Translator.AssetStore
 				TextInput.m_OriginalText = TranslateText(oriText);
 				TextInput.fontAsset = FontStore.LoadTMPFont(currentLanguage);
 			}
+		}
+
+		// The 4.2 panels build their texts line by line: use an entry or regex spanning the whole text when one exists, otherwise translate each line.
+		public static string TranslateMultilineText(string originalText)
+		{
+			if (string.IsNullOrEmpty(originalText) || !originalText.Contains('\n'))
+				return TranslateLine(originalText);
+
+			// TranslateText would also apply a regex matching one line and put that line's translation in place of the whole text.
+			string whole = DoTranslateString(originalText);
+			if (whole == originalText) whole = TranslateWholeText(originalText);
+			if (whole != originalText) return whole;
+
+			string[] lines = originalText.Split('\n');
+			for (int i = 0; i < lines.Length; i++)
+			{
+				string line = lines[i].TrimEnd('\r');
+				if (Utils.CheckForUntranslatedText(line))
+					lines[i] = TranslateLine(line) + lines[i].Substring(line.Length);
+			}
+			return string.Join('\n', lines);
+		}
+
+		// An exact entry, or a regex whose match spans the whole text. TranslateText also applies a regex matching only a piece and puts
+		// that piece's translation in place of the whole text: "(\d+)分" turns a status line ending in "0.2分钟" into "2 $".
+		public static string TranslateWholeText(string originalText)
+		{
+			if (translationString.TryGetValue(originalText, out string translated)) return translated;
+
+			foreach (var entry in translationStringRegex)
+			{
+				Match match = GetRegex(entry.Key).Match(originalText);
+				if (match.Success && match.Index == 0 && match.Length == originalText.Length
+					&& TryFormatMatch(entry.Key, entry.Value, match, value => TranslateGroup(value, 0), out string formatted))
+					return formatted;
+			}
+			return originalText;
+		}
+
+		private static string TranslateLine(string line)
+		{
+			string translated = TranslateText(line);
+			if (Utils.CheckForUntranslatedText(translated) && line.Contains("<color="))
+				translated = TranslateColorText(line);
+			return translated;
 		}
 
 		public static void LogAll()

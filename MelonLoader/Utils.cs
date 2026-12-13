@@ -309,7 +309,58 @@ namespace PvZ_Fusion_Translator
 				}
 			}
 		}
-		
+
+		public static Dictionary<string, string> zombieIndiceString = new Dictionary<string, string>();
+
+		// Zombie names displayed as plain text (parallel adventure almanac, Travel Evolution bosses), matched by zombie type.
+		public static void RegisterZombieIndices()
+		{
+			zombieIndiceString = new Dictionary<string, string>();
+			string originalPath = Path.Combine(GetAssetDir(AssetType.Dumps), "ZombieStrings.json");
+
+			if (!File.Exists(originalPath))
+			{
+				Log.LogError($"ZombieStrings.json file not found at path: {originalPath}");
+				return;
+			}
+			if (string.IsNullOrEmpty(AlmanacZombieMenu_Patch.almanacJson)) return;
+
+			try
+			{
+				Il2CppAlmanacData.AlmanacData originalZombieData = JsonUtility.FromJson<Il2CppAlmanacData.AlmanacData>(File.ReadAllText(originalPath));
+				Il2CppAlmanacData.AlmanacData translatedZombieData = JsonUtility.FromJson<Il2CppAlmanacData.AlmanacData>(AlmanacZombieMenu_Patch.almanacJson);
+
+				Dictionary<int, string> translatedNames = new Dictionary<int, string>();
+				foreach (Il2CppAlmanacData.ZombieInfo info in translatedZombieData.zombies)
+				{
+					translatedNames[(int)info.theZombieType] = info.name;
+				}
+
+				foreach (Il2CppAlmanacData.ZombieInfo info in originalZombieData.zombies)
+				{
+					if (!string.IsNullOrEmpty(info.name)
+						&& translatedNames.TryGetValue((int)info.theZombieType, out string translatedName)
+						&& !string.IsNullOrEmpty(translatedName) && translatedName != info.name)
+					{
+						zombieIndiceString.TryAdd(info.name, RemoveAllTags(translatedName));
+					}
+				}
+				#if DEBUG
+				Log.LogInfo($"Zombie names indexed: {zombieIndiceString.Count}");
+				#endif
+			}
+			catch (Exception e)
+			{
+				Log.LogError(e);
+			}
+		}
+
+		public static void RegisterNameIndices()
+		{
+			RegisterPlantIndices();
+			RegisterZombieIndices();
+		}
+
 		public static void TryAdd<A, B>(Dictionary<A, B> dict, A key, B val)
 		{
 			if (dict.ContainsKey(key))
@@ -623,7 +674,7 @@ namespace PvZ_Fusion_Translator
 			StringStore.Reload();
 			TextureStore.Reload();
 			FileLoader.SaveLanguage();
-			RegisterPlantIndices();
+			RegisterNameIndices();
 			Zombie_Patch.LoadHPStrings();
         }
 		#endif
