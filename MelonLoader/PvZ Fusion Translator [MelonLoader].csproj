@@ -407,6 +407,7 @@
 		<Compile Include="FontHandler.cs" />
 		<Compile Include="Log.cs" />
 		<Compile Include="ModFeatures.cs" />
+		<Compile Include="StringsDump.cs" />
 		<Compile Include="AssetStore\AudioStore.cs" />
 		<Compile Include="Patches\BaseTextObjects\TMP_Dropdown_Patch.cs" />
 		<Compile Include="Patches\GameObjects\GardenStoreMenu_Patch.cs" />

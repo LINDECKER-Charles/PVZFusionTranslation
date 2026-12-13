@@ -47,6 +47,8 @@ namespace PvZ_Fusion_Translator
 			replaceTextureRoutine = MelonCoroutines.Start(TextureStore.ReplaceTexturesCoroutine());
 			LoadTravelBuffs();
 			Utils.RegisterNameIndices();
+			// Last: it leaves out the texts of the dumps written before, travel buffs included.
+			StringsDump.Dump();
         }
 
 		public override void OnDeinitializeMelon()
