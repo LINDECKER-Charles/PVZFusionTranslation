@@ -253,3 +253,6 @@ MelonLoader/bin/Debug/net6.0/AsmResolver.DotNet.dll
 MelonLoader/bin/Debug/net6.0/AsmResolver.dll
 MelonLoader/bin/Debug/net6.0/0Harmony.dll
 /MelonLoader/bin
+
+# Overrides locaux (GamePath)
+*.user
