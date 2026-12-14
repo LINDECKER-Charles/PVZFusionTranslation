@@ -2,6 +2,7 @@
 using MelonLoader.Utils;
 using PvZ_Fusion_Translator.AssetStore;
 using PvZ_Fusion_Translator.Patches.Managers;
+using PvZ_Fusion_Translator.Patches.Modes.NewPVZ;
 using PvZ_Fusion_Translator.Patches.Modes.Super_Editor;
 using UnityEngine;
 using static PvZ_Fusion_Translator.FileLoader;
@@ -86,6 +87,7 @@ namespace PvZ_Fusion_Translator
 			}
 
 			TowerManager_Patch.UpdateText();
+			SecondCheckMenu_Patch.TranslateOpenPopup();
 
 			if (CustomLevelMenu_Patch.requestTimer > 0)
 			{
