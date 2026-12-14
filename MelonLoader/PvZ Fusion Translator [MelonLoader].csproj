@@ -466,6 +466,8 @@
 		<Compile Include="Patches\Modes\NewPVZ\MultipleChoiceMenu_Patch.cs" />
 		<Compile Include="Patches\Modes\NewPVZ\PlotMenu_Patch.cs" />
 		<Compile Include="Patches\Modes\NewPVZ\SecondCheckMenu_Patch.cs" />
+		<Compile Include="Patches\Modes\HoverGarden\HoverGardenCard_Patch.cs" />
+		<Compile Include="Patches\Modes\HoverGarden\HoverGardenManager_Patch.cs" />
 		<Compile Include="Patches\Modes\Starbound\AdvantureEvolutionMenu_Patch.cs" />
 		<Compile Include="Patches\Modes\Starbound\AdvantureStarMenu_Patch.cs" />
 		<Compile Include="Patches\Modes\Starbound\AdvantureMissionMenu_Patch.cs" />
