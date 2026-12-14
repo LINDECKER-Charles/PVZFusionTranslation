@@ -22,5 +22,13 @@ namespace PvZ_Fusion_Translator.Patches.GameObjects
                 loseMenu.title.text = StringStore.TranslateText(loseMenu.title.text);
             }
         }
+
+        // Start and Update rewrite the title as failure title + "\n<size=85%>本局获得：{0}诸神币" + description when the coins change.
+        [HarmonyPatch(nameof(LoseMenu.RefreshGodCoins))]
+        [HarmonyPostfix]
+        public static void RefreshGodCoins(LoseMenu __instance)
+        {
+            UITextTranslator.TranslateSegments(__instance.title);
+        }
     }
 }

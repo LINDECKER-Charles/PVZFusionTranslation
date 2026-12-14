@@ -420,6 +420,7 @@
 		<Compile Include="Patches\GameObjects\IZMenu_Patch.cs" />
 		<Compile Include="Patches\GameObjects\LevelResultMenu_Patch.cs" />
 		<Compile Include="Patches\GameObjects\LoseMenu_Patch.cs" />
+		<Compile Include="Patches\GameObjects\RightMenu_Patch.cs" />
 		<Compile Include="Patches\GameObjects\PauseMenu_Patch.cs" />
 		<Compile Include="Patches\GameObjects\MinorObjects\GameLose_Patch.cs" />
 		<Compile Include="Patches\GameObjects\MinorObjects\HealthSlider_Patch.cs" />
@@ -534,6 +535,7 @@
 		<Compile Include="Patches\Managers\CustomLevelShower_Patch.cs" />
 		<Compile Include="Patches\Managers\Garden_Patch.cs" />
 		<Compile Include="Patches\Managers\DrawCardManager_Patch.cs" />
+		<Compile Include="Patches\Managers\CustomPlantManager_Patch.cs" />
 		<Compile Include="Patches\Managers\CanvasUpUI_Patch.cs" />
 		<Compile Include="Patches\Modes\Odyssey\TravelMgr_Patch.cs" />
 		<Compile Include="Patches\Modes\Harvest\TreasureManager_Patch.cs" />
