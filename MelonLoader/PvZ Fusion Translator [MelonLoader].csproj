@@ -449,6 +449,15 @@
 		<Compile Include="Patches\Modes\Odyssey\ShootingAlmanac\Resources_Patch.cs" />
 		<Compile Include="Patches\Modes\Odyssey\ShootingAlmanac\ShootingAlmanacCatalog_Patch.cs" />
 		<Compile Include="Patches\Modes\Odyssey\ShootingAlmanac\ShootingAlmanacSelectionHint_Patch.cs" />
+		<Compile Include="Patches\Modes\TravelRogue\MultipleChoiceMenu3_Patch.cs" />
+		<Compile Include="Patches\Modes\TravelRogue\TravelRogueCraftingOverlay_Patch.cs" />
+		<Compile Include="Patches\Modes\TravelRogue\TravelRogueDebugConsole_Patch.cs" />
+		<Compile Include="Patches\Modes\TravelRogue\TravelRogueEquipmentPopup_Patch.cs" />
+		<Compile Include="Patches\Modes\TravelRogue\TravelRogueManager_Patch.cs" />
+		<Compile Include="Patches\Modes\TravelRogue\TravelRogueSellZone_Patch.cs" />
+		<Compile Include="Patches\Modes\TravelRogue\TravelRogueShopOddsPopup_Patch.cs" />
+		<Compile Include="Patches\Modes\TravelRogue\TravelRogueTooltip_Patch.cs" />
+		<Compile Include="Patches\Modes\TravelRogue\UICornerMark_Patch.cs" />
 		<Compile Include="Patches\Modes\NewPVZ\AdventureMenu_Patch.cs" />
 		<Compile Include="Patches\Modes\NewPVZ\AlmanacMenu_Patch.cs" />
 		<Compile Include="Patches\Modes\NewPVZ\BoardHealthDisplay_Patch.cs" />
