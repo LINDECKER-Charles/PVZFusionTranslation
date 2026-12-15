@@ -46,4 +46,16 @@ namespace PvZ_Fusion_Translator.Patches.Modes.Abyss
             }
         }
     }*/
+
+    // 4.2 Abyss entrance (冒险秘境): the level buttons ("第{0}关") are filled in code when the menu opens.
+    [HarmonyPatch(typeof(Il2CppGameLevel.Abyss.AbyssMenu))]
+    public static class AbyssMenu_Patch
+    {
+        [HarmonyPatch(nameof(Il2CppGameLevel.Abyss.AbyssMenu.InitEntrance))]
+        [HarmonyPostfix]
+        public static void InitEntrance(Il2CppGameLevel.Abyss.AbyssMenu __instance)
+        {
+            UITextTranslator.TranslateTree(__instance);
+        }
+    }
 }

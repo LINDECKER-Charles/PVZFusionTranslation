@@ -88,6 +88,7 @@ namespace PvZ_Fusion_Translator
 
 			TowerManager_Patch.UpdateText();
 			SecondCheckMenu_Patch.TranslateOpenPopup();
+			Patches.Modes.Abyss.AbyssLotteryMenu_Patch.TranslateOpenMenu();
 
 			if (CustomLevelMenu_Patch.requestTimer > 0)
 			{

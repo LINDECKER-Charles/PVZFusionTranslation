@@ -535,6 +535,8 @@
 		<Compile Include="Patches\Modes\Abyss\AbyssCheckSellMenu_Patch.cs" />
 		<Compile Include="Patches\Modes\Abyss\AbyssBuffButton_Patch.cs" />
 		<Compile Include="Patches\Modes\Abyss\AbyssLevelEnter_Patch.cs" />
+		<Compile Include="Patches\Modes\Abyss\AbyssLotteryMenu_Patch.cs" />
+		<Compile Include="Patches\Modes\Abyss\AbyssStorageMenu_Patch.cs" />
 		<Compile Include="Patches\GameObjects\BaseMenu_Patch.cs" />
 		<Compile Include="Patches\GameObjects\ButtonObjects\CustomLevelEnter_Patch.cs" />
 		<Compile Include="Patches\GameObjects\ButtonObjects\SaveMenuBtn_Patch.cs" />
