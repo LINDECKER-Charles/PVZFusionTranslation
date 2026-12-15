@@ -468,6 +468,12 @@
 		<Compile Include="Patches\Modes\NewPVZ\SecondCheckMenu_Patch.cs" />
 		<Compile Include="Patches\Modes\HoverGarden\HoverGardenCard_Patch.cs" />
 		<Compile Include="Patches\Modes\HoverGarden\HoverGardenManager_Patch.cs" />
+		<Compile Include="Patches\Modes\Minigames\FruitNinjaHud_Patch.cs" />
+		<Compile Include="Patches\Modes\Minigames\FruitNinjaConsole_Patch.cs" />
+		<Compile Include="Patches\Modes\Minigames\FruitNinjaFeedback_Patch.cs" />
+		<Compile Include="Patches\Modes\Minigames\MaLiangMenu_Patch.cs" />
+		<Compile Include="Patches\Modes\Minigames\MinesweeperManager_Patch.cs" />
+		<Compile Include="Patches\Modes\Minigames\WalnutTetrisHud_Patch.cs" />
 		<Compile Include="Patches\Modes\Starbound\AdvantureEvolutionMenu_Patch.cs" />
 		<Compile Include="Patches\Modes\Starbound\AdvantureStarMenu_Patch.cs" />
 		<Compile Include="Patches\Modes\Starbound\AdvantureMissionMenu_Patch.cs" />
