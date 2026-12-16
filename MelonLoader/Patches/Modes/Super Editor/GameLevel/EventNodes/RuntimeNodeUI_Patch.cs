@@ -135,9 +135,10 @@ namespace PvZ_Fusion_Translator.Patches.Modes.Super_Editor.GameLevel.EventNodes
             }
         }
     
+        // Node descriptions span several lines: TranslateText would put the match of a one-line regex ("查看…") in place of the whole text.
         public static string TranslateCodeText(string originalText)
         {
-            return StringStore.translationString.ContainsKey(originalText + "_code") ? StringStore.TranslateText(originalText + "_code") : StringStore.TranslateText(originalText);
+            return StringStore.translationString.ContainsKey(originalText + "_code") ? StringStore.TranslateText(originalText + "_code") : StringStore.TranslateMultilineText(originalText);
         }
     }
 }

@@ -74,6 +74,22 @@ namespace PvZ_Fusion_Translator.Patches.Managers
             }
         }
 
+        // Left-side buttons added in code (next wave, Travel Evolution, scary pot PvP...): name is only written to the button label.
+        [HarmonyPatch(nameof(InGameUI.CreateLeftButton))]
+        [HarmonyPrefix]
+        private static void CreateLeftButton(ref string name)
+        {
+            name = UITextTranslator.TranslateString(name);
+        }
+
+        // Called every frame: the game rewrites the raw auto-next-wave state whenever the label differs from it.
+        [HarmonyPatch(nameof(InGameUI.UpdateNextWaveButtons))]
+        [HarmonyPostfix]
+        private static void UpdateNextWaveButtons(InGameUI __instance)
+        {
+            UITextTranslator.Translate(__instance.autoNextWaveButtonText);
+        }
+
         /*[HarmonyPatch(nameof(InGameUI.Update))]
         [HarmonyPostfix]
         private static void Update(InGameUI __instance)

@@ -4,6 +4,7 @@ using Il2CppCore;
 using Il2CppAlmanacData;
 using Il2CppTMPro;
 using PvZ_Fusion_Translator.AssetStore;
+using PvZ_Fusion_Translator.Patches.GameObjects;
 using PvZ_Fusion_Translator.Patches.Modes.Odyssey;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
@@ -309,6 +310,8 @@ namespace PvZ_Fusion_Translator.Patches.BaseTextObjects
         {
             string res = "";
 
+            if (!Lawnf_Patch.IsCardPopup) return res;
+
             Regex lockedPlantRegex = new Regex(lockedPlantPattern);
             Regex multiLockedPlantRegex = new Regex(multiLockedPlantPattern);
 
@@ -358,6 +361,7 @@ namespace PvZ_Fusion_Translator.Patches.BaseTextObjects
                 }
             }
 
+            Lawnf_Patch.IsCardPopup = false;
             return res;
         }
 

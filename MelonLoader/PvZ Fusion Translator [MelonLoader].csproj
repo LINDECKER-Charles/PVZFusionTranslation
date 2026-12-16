@@ -307,6 +307,9 @@
 		<Reference Include="Il2CppCore">
 			<HintPath>$(GamePath)\MelonLoader\Il2CppAssemblies\Il2CppCore.dll</HintPath>
 		</Reference>
+		<Reference Include="Il2CppNewPVZ">
+			<HintPath>$(GamePath)\MelonLoader\Il2CppAssemblies\Il2CppNewPVZ.dll</HintPath>
+		</Reference>
 
 	</ItemGroup>
 
@@ -397,16 +400,19 @@
 		<Compile Include="AssetStore\FontStore.cs" />
 		<Compile Include="AssetStore\StringStore.cs" />
 		<Compile Include="AssetStore\TextureStore.cs" />
+		<Compile Include="AssetStore\UITextTranslator.cs" />
 		<Compile Include="AssetStore\WarningStore.cs" />
 		<Compile Include="Core.cs" />
 		<Compile Include="FileLoader.cs" />
 		<Compile Include="FontHandler.cs" />
 		<Compile Include="Log.cs" />
 		<Compile Include="ModFeatures.cs" />
+		<Compile Include="StringsDump.cs" />
 		<Compile Include="AssetStore\AudioStore.cs" />
 		<Compile Include="Patches\BaseTextObjects\TMP_Dropdown_Patch.cs" />
 		<Compile Include="Patches\GameObjects\GardenStoreMenu_Patch.cs" />
 		<Compile Include="Patches\GameObjects\AlmanacCardUI_Patch.cs" />
+		<Compile Include="Patches\GameObjects\Lawnf_Patch.cs" />
 		<Compile Include="Patches\GameObjects\AlmanacBuffMenu_Patch.cs" />
 		<Compile Include="Patches\GameObjects\AlmanacSelectMenu_Patch.cs" />
 		<Compile Include="Patches\GameObjects\ButtonObjects\LevelSaveEnter_Patch.cs" />
@@ -414,6 +420,7 @@
 		<Compile Include="Patches\GameObjects\IZMenu_Patch.cs" />
 		<Compile Include="Patches\GameObjects\LevelResultMenu_Patch.cs" />
 		<Compile Include="Patches\GameObjects\LoseMenu_Patch.cs" />
+		<Compile Include="Patches\GameObjects\RightMenu_Patch.cs" />
 		<Compile Include="Patches\GameObjects\PauseMenu_Patch.cs" />
 		<Compile Include="Patches\GameObjects\MinorObjects\GameLose_Patch.cs" />
 		<Compile Include="Patches\GameObjects\MinorObjects\HealthSlider_Patch.cs" />
@@ -438,6 +445,35 @@
 		<Compile Include="Patches\Modes\Odyssey\SynergyDisplay_Patch.cs" />
 		<Compile Include="Patches\Modes\Odyssey\TravelStoreWindow_Patch.cs" />
 		<Compile Include="Patches\Modes\Odyssey\TravelSynergyMenu_Patch.cs" />
+		<Compile Include="Patches\Modes\Odyssey\ShootingAlmanac\AlmanacShootingMenu_Patch.cs" />
+		<Compile Include="Patches\Modes\Odyssey\ShootingAlmanac\Resources_Patch.cs" />
+		<Compile Include="Patches\Modes\Odyssey\ShootingAlmanac\ShootingAlmanacCatalog_Patch.cs" />
+		<Compile Include="Patches\Modes\Odyssey\ShootingAlmanac\ShootingAlmanacSelectionHint_Patch.cs" />
+		<Compile Include="Patches\Modes\TravelRogue\MultipleChoiceMenu3_Patch.cs" />
+		<Compile Include="Patches\Modes\TravelRogue\TravelRogueCraftingOverlay_Patch.cs" />
+		<Compile Include="Patches\Modes\TravelRogue\TravelRogueDebugConsole_Patch.cs" />
+		<Compile Include="Patches\Modes\TravelRogue\TravelRogueEquipmentPopup_Patch.cs" />
+		<Compile Include="Patches\Modes\TravelRogue\TravelRogueManager_Patch.cs" />
+		<Compile Include="Patches\Modes\TravelRogue\TravelRogueSellZone_Patch.cs" />
+		<Compile Include="Patches\Modes\TravelRogue\TravelRogueShopOddsPopup_Patch.cs" />
+		<Compile Include="Patches\Modes\TravelRogue\TravelRogueTooltip_Patch.cs" />
+		<Compile Include="Patches\Modes\TravelRogue\UICornerMark_Patch.cs" />
+		<Compile Include="Patches\Modes\NewPVZ\AdventureMenu_Patch.cs" />
+		<Compile Include="Patches\Modes\NewPVZ\AlmanacMenu_Patch.cs" />
+		<Compile Include="Patches\Modes\NewPVZ\BoardHealthDisplay_Patch.cs" />
+		<Compile Include="Patches\Modes\NewPVZ\FusionRecipeDisplay_Patch.cs" />
+		<Compile Include="Patches\Modes\NewPVZ\InGameUI_Patch.cs" />
+		<Compile Include="Patches\Modes\NewPVZ\MultipleChoiceMenu_Patch.cs" />
+		<Compile Include="Patches\Modes\NewPVZ\PlotMenu_Patch.cs" />
+		<Compile Include="Patches\Modes\NewPVZ\SecondCheckMenu_Patch.cs" />
+		<Compile Include="Patches\Modes\HoverGarden\HoverGardenCard_Patch.cs" />
+		<Compile Include="Patches\Modes\HoverGarden\HoverGardenManager_Patch.cs" />
+		<Compile Include="Patches\Modes\Minigames\FruitNinjaHud_Patch.cs" />
+		<Compile Include="Patches\Modes\Minigames\FruitNinjaConsole_Patch.cs" />
+		<Compile Include="Patches\Modes\Minigames\FruitNinjaFeedback_Patch.cs" />
+		<Compile Include="Patches\Modes\Minigames\MaLiangMenu_Patch.cs" />
+		<Compile Include="Patches\Modes\Minigames\MinesweeperManager_Patch.cs" />
+		<Compile Include="Patches\Modes\Minigames\WalnutTetrisHud_Patch.cs" />
 		<Compile Include="Patches\Modes\Starbound\AdvantureEvolutionMenu_Patch.cs" />
 		<Compile Include="Patches\Modes\Starbound\AdvantureStarMenu_Patch.cs" />
 		<Compile Include="Patches\Modes\Starbound\AdvantureMissionMenu_Patch.cs" />
@@ -499,6 +535,8 @@
 		<Compile Include="Patches\Modes\Abyss\AbyssCheckSellMenu_Patch.cs" />
 		<Compile Include="Patches\Modes\Abyss\AbyssBuffButton_Patch.cs" />
 		<Compile Include="Patches\Modes\Abyss\AbyssLevelEnter_Patch.cs" />
+		<Compile Include="Patches\Modes\Abyss\AbyssLotteryMenu_Patch.cs" />
+		<Compile Include="Patches\Modes\Abyss\AbyssStorageMenu_Patch.cs" />
 		<Compile Include="Patches\GameObjects\BaseMenu_Patch.cs" />
 		<Compile Include="Patches\GameObjects\ButtonObjects\CustomLevelEnter_Patch.cs" />
 		<Compile Include="Patches\GameObjects\ButtonObjects\SaveMenuBtn_Patch.cs" />
@@ -524,6 +562,7 @@
 		<Compile Include="Patches\Managers\CustomLevelShower_Patch.cs" />
 		<Compile Include="Patches\Managers\Garden_Patch.cs" />
 		<Compile Include="Patches\Managers\DrawCardManager_Patch.cs" />
+		<Compile Include="Patches\Managers\CustomPlantManager_Patch.cs" />
 		<Compile Include="Patches\Managers\CanvasUpUI_Patch.cs" />
 		<Compile Include="Patches\Modes\Odyssey\TravelMgr_Patch.cs" />
 		<Compile Include="Patches\Modes\Harvest\TreasureManager_Patch.cs" />
@@ -536,8 +575,13 @@
 		<Compile Include="Patches\Modes\Super Editor\CustomMenuPage_shooting_Patch.cs" />
 		<Compile Include="Patches\Modes\Super Editor\CustomLevelMenu_Patch.cs" />
 		<Compile Include="Patches\Modes\Super Editor\CustomMenuPage_page3_Patch.cs" />
+		<Compile Include="Patches\Modes\Super Editor\CustomMenu_page2_Patch.cs" />
+		<Compile Include="Patches\Modes\Super Editor\CustomMenuPage_event_Patch.cs" />
 		<Compile Include="Patches\Modes\Super Editor\CustomMenuPage_initZombies_Patch.cs" />
+		<Compile Include="Patches\Modes\Super Editor\GameLevel\EventNodes\EventNodeHelp_Patch.cs" />
 		<Compile Include="Patches\Modes\Super Editor\GameLevel\EventNodes\RuntimeEventNodeEditor_Patch.cs" />
+		<Compile Include="Patches\Modes\Super Editor\GameLevel\EventNodes\CreatorHelpWindow_Patch.cs" />
+		<Compile Include="Patches\Modes\Super Editor\GameLevel\EventNodes\EventDataEditorWindow_Patch.cs" />
 		<Compile Include="Patches\Modes\Super Editor\GameLevel\EventNodes\RuntimeNodeUI_Patch.cs" />
 		<Compile Include="Patches\Modes\Super Editor\GameLevel\LevelManager_Patch.cs" />
 		<Compile Include="Patches\Modes\Super Editor\RhythmGame\RhythmGameChartEditorUI_Patch.cs" />
@@ -567,6 +611,7 @@
 		<Compile Include="Patches\BaseTextObjects\TextMeshPro_Patch.cs" />
 		<Compile Include="Patches\BaseTextObjects\TextMeshProUGUI_Patch.cs" />
 		<Compile Include="Patches\BaseTextObjects\TMP_InputField_Patch.cs" />
+		<Compile Include="Patches\BaseTextObjects\TMP_Text_Patch.cs" />
 		<Compile Include="Patches\Modes\Odyssey\TravelBuffMgr_Patch.cs" />
 		<Compile Include="Patches\Modes\Odyssey\TravelBuff_Patch.cs" />
 		<Compile Include="Patches\Modes\Odyssey\TravelRefresh_Patch.cs" />

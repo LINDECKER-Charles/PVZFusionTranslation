@@ -10,6 +10,7 @@ using PvZ_Fusion_Translator.AssetStore;
 using PvZ_Fusion_Translator.Patches.GameObjects;
 using PvZ_Fusion_Translator.Patches.GameObjects.MinorObjects;
 using PvZ_Fusion_Translator.Patches.Modes.Odyssey;
+using PvZ_Fusion_Translator.Patches.Modes.Odyssey.ShootingAlmanac;
 using PvZ_Fusion_Translator.Patches.OtherManagers;
 using System.CodeDom.Compiler;
 using System.Text;
@@ -172,8 +173,12 @@ namespace PvZ_Fusion_Translator
 				{
 					Directory.CreateDirectory(almanacDir);
 				}
-				
-				string plantAlmanacContent = Utils.GetDataFromWeb($"https://raw.githubusercontent.com/Teyliu/PVZF-Translation/refs/heads/main/PvZ_Fusion_Translator/Localization/{Utils.Language.ToString()}/Almanac/LawnStringsTranslate.json").Result;
+
+				// load shooting almanac
+
+				LoadShootingAlmanacStrings();
+
+				string plantAlmanacContent =Utils.GetDataFromWeb($"https://raw.githubusercontent.com/Teyliu/PVZF-Translation/refs/heads/main/PvZ_Fusion_Translator/Localization/{Utils.Language.ToString()}/Almanac/LawnStringsTranslate.json").Result;
 			
 				if(plantAlmanacContent != null)
 				{
@@ -316,6 +321,8 @@ namespace PvZ_Fusion_Translator
 					{
 						LoadDetailStrings(File.ReadAllText(detailStringsPath));
 					}
+
+					LoadShootingAlmanacStrings();
 
 					LoadChangelogText();
 
@@ -1139,6 +1146,11 @@ namespace PvZ_Fusion_Translator
 				WriteIndented = true,
 				Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
 			}));*/
+
+			// dump shooting almanac
+
+			DumpShootingAlmanacStrings();
+			Core.godsEvolvedDumped = true;
         }
 
 		public static ValueTuple<Il2CppArrayBase<TextAsset>, Dictionary<string, string>> DumpIZStrings()
@@ -1193,7 +1205,7 @@ namespace PvZ_Fusion_Translator
 			return new ValueTuple<Il2CppAlmanacData.AlmanacData, Dictionary<string, string>>(detailStrings, detailStringsDump);
 		}
 
-        public static ShootingAlmanacIndexFile DumpDetailStrings()
+        /*public static ShootingAlmanacIndexFile DumpDetailStrings()
         {
             string detailStringsData = Resources.Load<TextAsset>("detailstrings").text;
             Il2CppAlmanacData.AlmanacData detailStrings = JsonUtility.FromJson<Il2CppAlmanacData.AlmanacData>(detailStringsData);
@@ -1211,7 +1223,51 @@ namespace PvZ_Fusion_Translator
                 }
             }
             return new ValueTuple<Il2CppAlmanacData.AlmanacData, Dictionary<string, string>>(detailStrings, detailStringsDump);
-        }
+        }*/
+
+		public static string LoadRawShootingAlmanacIndex()
+		{
+			Resources_Patch.isLoadingRawIndex = true;
+			try
+			{
+				return Resources.Load<TextAsset>("UI/Data/ShootingAlmanacIndex").text;
+			}
+			finally
+			{
+				Resources_Patch.isLoadingRawIndex = false;
+			}
+		}
+
+		public static void DumpShootingAlmanacStrings()
+		{
+			string shootingAlmanacData = LoadRawShootingAlmanacIndex();
+			string dumpDir = GetAssetDir(AssetType.Dumps);
+			File.WriteAllText(Path.Combine(dumpDir, "ShootingAlmanacIndex.json"), shootingAlmanacData);
+		}
+
+		public static void LoadShootingAlmanacStrings()
+		{
+			if(!Utils.useLocal)
+			{
+				string shootingAlmanacContent = Utils.GetDataFromWeb($"https://raw.githubusercontent.com/Teyliu/PVZF-Translation/refs/heads/main/PvZ_Fusion_Translator/Localization/{Utils.Language.ToString()}/Almanac/ShootingAlmanacTranslate.json").Result;
+
+				if(shootingAlmanacContent != null)
+				{
+					ShootingAlmanacCatalog_Patch.shootingAlmanacContent = shootingAlmanacContent;
+					return;
+				}
+			}
+
+			string shootingAlmanacPath = Path.Combine(GetAssetDir(AssetType.Almanac, Utils.Language), "ShootingAlmanacTranslate.json");
+			if(File.Exists(shootingAlmanacPath))
+			{
+				ShootingAlmanacCatalog_Patch.shootingAlmanacContent = File.ReadAllText(shootingAlmanacPath);
+			}
+			else
+			{
+				File.WriteAllText(shootingAlmanacPath, LoadRawShootingAlmanacIndex());
+			}
+		}
 
 #if DEBUG
         public static void DumpUntranslatedStrings(string text)

@@ -31,7 +31,8 @@ namespace PvZ_Fusion_Translator.Patches.Modes.Odyssey
             TranslateStoreText(__instance);
         }
 
-        [HarmonyPatch(nameof(TravelStore.SelectBuff))]
+        [HarmonyPatch(nameof(TravelStore.SelectBuff), new System.Type[] { typeof(TravelStoreWindow) })]
+        [HarmonyPatch(nameof(TravelStore.SelectBuff), new System.Type[] { typeof(TravelStoreWindow), typeof(bool) })]
         [HarmonyPostfix]
         private static void SelectBuff(TravelStore __instance, ref TravelStoreWindow window)
         {

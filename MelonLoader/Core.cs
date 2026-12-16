@@ -2,6 +2,7 @@
 using MelonLoader.Utils;
 using PvZ_Fusion_Translator.AssetStore;
 using PvZ_Fusion_Translator.Patches.Managers;
+using PvZ_Fusion_Translator.Patches.Modes.NewPVZ;
 using PvZ_Fusion_Translator.Patches.Modes.Super_Editor;
 using UnityEngine;
 using static PvZ_Fusion_Translator.FileLoader;
@@ -17,6 +18,7 @@ namespace PvZ_Fusion_Translator
 		private static DateTime? dtStartToast;
 		private static string toast_txt;
 		public static bool isInitialized = false;
+		public static bool godsEvolvedDumped = false;
 		public static Core Instance { get; private set; }
 
 		object replaceTextureRoutine = null;
@@ -45,7 +47,9 @@ namespace PvZ_Fusion_Translator
 			dtStart = DateTime.Now;
 			replaceTextureRoutine = MelonCoroutines.Start(TextureStore.ReplaceTexturesCoroutine());
 			LoadTravelBuffs();
-			Utils.RegisterPlantIndices();
+			Utils.RegisterNameIndices();
+			// Last: it leaves out the texts of the dumps written before, travel buffs included.
+			StringsDump.Dump();
         }
 
 		public override void OnDeinitializeMelon()
@@ -83,6 +87,8 @@ namespace PvZ_Fusion_Translator
 			}
 
 			TowerManager_Patch.UpdateText();
+			SecondCheckMenu_Patch.TranslateOpenPopup();
+			Patches.Modes.Abyss.AbyssLotteryMenu_Patch.TranslateOpenMenu();
 
 			if (CustomLevelMenu_Patch.requestTimer > 0)
 			{
